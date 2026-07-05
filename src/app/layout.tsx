@@ -48,6 +48,7 @@ export default function RootLayout({
     <html
       lang="en"
       className={`${displayFont.variable} ${bodyFont.variable} h-full`}
+      style={{ colorScheme: "light" }}
     >
       <body className="flex min-h-full flex-col bg-paper text-ink">
         <SiteHeader />
