@@ -8,9 +8,9 @@ import {
   useRef,
   useState,
 } from "react";
-import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { notify } from "@/components/ui/notify";
 import { Skeleton } from "@/components/ui/skeleton";
 import { validateUrl } from "@/domain/metadata";
 import { useParse } from "@/hooks/use-parse";
@@ -34,7 +34,7 @@ export function ParseWorkspace({ initialUrl }: { initialUrl?: string }) {
       const valid = validateUrl(raw);
       if (!valid.ok) {
         if (source === "type") setInputError(valid.message);
-        else toast.error(`Can't parse that link — ${valid.message}`);
+        else notify.error("Can't parse that link", valid.message);
         return;
       }
       setInputError(null);
@@ -49,7 +49,7 @@ export function ParseWorkspace({ initialUrl }: { initialUrl?: string }) {
   const onPaste = useCallback((raw: string) => {
     const valid = validateUrl(raw);
     if (!valid.ok) {
-      toast.error(`Can't parse that link — ${valid.message}`);
+      notify.error("Can't parse that link", valid.message);
       return;
     }
     setInputError(null);

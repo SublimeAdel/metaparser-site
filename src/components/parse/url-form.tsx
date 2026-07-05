@@ -9,9 +9,9 @@ import {
   useRef,
   useState,
 } from "react";
-import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { notify } from "@/components/ui/notify";
 import { validateUrl } from "@/domain/metadata";
 import { usePasteUrl } from "@/hooks/use-paste-url";
 import { cn } from "@/lib/cn";
@@ -54,7 +54,7 @@ export function UrlForm({ autoFocus, className, pasteToParse }: UrlFormProps) {
       if (!pasteToParse) return;
       const result = validateUrl(raw);
       if (!result.ok) {
-        toast.error(`Can't parse that link — ${result.message}`);
+        notify.error("Can't parse that link", result.message);
         return;
       }
       setError(null);
