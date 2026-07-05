@@ -1,4 +1,4 @@
-import { hostname, serpPath, truncate } from "@/lib/url";
+import { hostname, serpPath } from "@/lib/url";
 import type {
   GooglePreview,
   OgPreview,
@@ -8,25 +8,19 @@ import type {
   TwitterPreview,
 } from "./types";
 
-const SERP_TITLE_MAX = 60;
-const SERP_DESC_MAX = 160;
-
 function pick(...values: (string | undefined)[]): string | undefined {
   return values.find((v) => v && v.trim().length > 0);
 }
 
+// google truncates by pixel width, not character count — the card clamps the
+// title to one line and the description to two, matching the real serp.
 function googlePreview(meta: ParsedMetadata): GooglePreview {
   const url = meta.canonicalUrl ?? meta.requestedUrl;
   return {
-    title: truncate(
-      pick(meta.title, meta.og.title, hostname(url)) ?? "Untitled",
-      SERP_TITLE_MAX,
-    ),
-    description: truncate(
+    title: pick(meta.title, meta.og.title, hostname(url)) ?? "Untitled",
+    description:
       pick(meta.description, meta.og.description) ??
-        "No description available for this page.",
-      SERP_DESC_MAX,
-    ),
+      "No description available for this page.",
     displayUrl: serpPath(url),
     favicon: meta.favicon,
     siteName: meta.siteName,

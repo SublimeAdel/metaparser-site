@@ -27,10 +27,10 @@ export function GoogleCard({ preview }: { preview: GooglePreview }) {
             <div className="text-xs text-[#4d5156]">{preview.displayUrl}</div>
           </div>
         </div>
-        <h3 className="mt-1.5 text-xl leading-tight text-[#1a0dab] hover:underline">
+        <h3 className="mt-1.5 line-clamp-1 text-xl leading-tight text-[#1a0dab] hover:underline">
           {preview.title}
         </h3>
-        <p className="mt-1 text-sm leading-relaxed text-[#4d5156]">
+        <p className="mt-1 line-clamp-2 text-sm leading-relaxed text-[#4d5156]">
           {preview.description}
         </p>
       </div>

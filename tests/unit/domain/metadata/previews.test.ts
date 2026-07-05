@@ -15,11 +15,12 @@ function meta(overrides: Partial<ParsedMetadata> = {}): ParsedMetadata {
 }
 
 describe("buildPreviews — google", () => {
-  it("truncates a long title to 60 chars with an ellipsis", () => {
+  it("keeps the full title (render clamps, not the model)", () => {
+    // truncation is a render concern (the card clamps by pixel width);
+    // the model keeps the full title.
     const long = "a".repeat(90);
     const { google } = buildPreviews(meta({ title: long }));
-    expect(google.title.length).toBeLessThanOrEqual(60);
-    expect(google.title.endsWith("…")).toBe(true);
+    expect(google.title).toBe(long);
   });
 
   it("falls back to a placeholder description when none exists", () => {
