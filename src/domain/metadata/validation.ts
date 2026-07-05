@@ -33,8 +33,10 @@ export const urlSchema = z
   .string()
   .trim()
   .min(1, "enter a url to parse")
+  // only prepend a scheme when none is present; a non-http scheme (ftp://, …)
+  // is kept as-is so the protocol check below can reject it.
   .transform((value) =>
-    /^https?:\/\//i.test(value) ? value : `https://${value}`,
+    /^[a-z][\w+.-]*:\/\//i.test(value) ? value : `https://${value}`,
   )
   .superRefine((value, ctx) => {
     let parsed: URL;
