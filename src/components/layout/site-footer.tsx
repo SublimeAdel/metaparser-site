@@ -1,18 +1,12 @@
 import Link from "next/link";
+import { MetaparserCredit } from "@/components/marketing/metaparser-credit";
+import { author, site } from "@/lib/site";
 import { Container } from "./container";
 
 const LINKS = [
   { label: "Parse", href: "/parse" },
-  {
-    label: "GitHub",
-    href: "https://github.com/SublimeAdel/metaparser",
-    external: true,
-  },
-  {
-    label: "npm",
-    href: "https://www.npmjs.com/package/@sublimeadel/metaparser",
-    external: true,
-  },
+  { label: "GitHub", href: site.repo, external: true },
+  { label: "npm", href: site.npm, external: true },
 ];
 
 export function SiteFooter() {
@@ -46,9 +40,32 @@ export function SiteFooter() {
               ),
             )}
           </nav>
-          <span className="text-sm text-muted-foreground">
-            Free &amp; open source · MIT
+          <div className="flex flex-wrap items-baseline gap-x-4 gap-y-2 text-sm text-muted-foreground">
+            <MetaparserCredit />
+            <span>Free &amp; open source · MIT</span>
+          </div>
+        </div>
+        <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1 text-sm text-muted-foreground">
+          <span>
+            Built by{" "}
+            <a
+              href={author.github}
+              target="_blank"
+              rel="noreferrer"
+              className="clickable font-medium text-ink transition-colors hover:text-brand"
+            >
+              {author.name}
+            </a>
           </span>
+          <span aria-hidden>·</span>
+          <a
+            href={author.linkedin}
+            target="_blank"
+            rel="noreferrer"
+            className="clickable transition-colors hover:text-brand"
+          >
+            LinkedIn
+          </a>
         </div>
       </Container>
     </footer>

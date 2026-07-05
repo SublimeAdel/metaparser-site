@@ -4,6 +4,7 @@ import { useRef } from "react";
 import { Container } from "@/components/layout/container";
 import { UrlForm } from "@/components/parse/url-form";
 import { gsap, useGSAP } from "@/lib/gsap";
+import { MetaparserCredit } from "./metaparser-credit";
 import { PreviewStack } from "./preview-stack";
 
 const SAMPLES = ["stripe.com", "vercel.com", "github.com", "nytimes.com"];
@@ -75,6 +76,9 @@ export function Hero() {
 
         <div data-hero-reveal className="lg:justify-self-end">
           <PreviewStack />
+          <div className="mt-5 text-right text-xs">
+            <MetaparserCredit label="Built on metaparser" />
+          </div>
         </div>
       </Container>
     </section>
