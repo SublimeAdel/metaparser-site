@@ -1,5 +1,5 @@
 import "server-only";
-import { parseUrl } from "@sublimeadel/metaparser";
+import { parseHtml, parseUrl } from "@sublimeadel/metaparser";
 import type { MetadataResult } from "./types";
 import { REQUIRED_TAGS } from "./validation";
 
@@ -18,4 +18,9 @@ export async function fetchMetadata(url: string): Promise<MetadataResult> {
       redirect: "follow",
     },
   });
+}
+
+/** parse a raw html string (no network) — for previewing un-deployed markup. */
+export function parseHtmlString(html: string): MetadataResult {
+  return parseHtml(html, { requiredTags: [...REQUIRED_TAGS] });
 }

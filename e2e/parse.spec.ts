@@ -53,3 +53,38 @@ test.describe("parse page", () => {
     await expect(page.getByText(/private and local addresses/i)).toBeVisible();
   });
 });
+
+test.describe("parse from html", () => {
+  test("switching to HTML mode and parsing pasted markup shows previews", async ({
+    page,
+  }) => {
+    await page.goto("/parse");
+    await page.getByRole("tab", { name: "HTML" }).click();
+
+    await page.getByPlaceholder(/<head>/i).fill(
+      `<head>
+        <title>Dev Branch Title</title>
+        <meta name="description" content="Previewing before deploy." />
+        <meta property="og:title" content="Dev Branch Title" />
+      </head>`,
+    );
+    await page.getByRole("button", { name: /^parse$/i }).click();
+
+    await expect(
+      page.getByRole("heading", { name: "Dev Branch Title" }),
+    ).toBeVisible({ timeout: 15_000 });
+  });
+
+  test("the HTML option has an explainer popover", async ({ page }) => {
+    await page.goto("/parse");
+    await page.getByRole("button", { name: /what's the html option/i }).click();
+    await expect(page.getByText(/preview how a build looks/i)).toBeVisible();
+  });
+
+  test("empty HTML shows an inline error", async ({ page }) => {
+    await page.goto("/parse");
+    await page.getByRole("tab", { name: "HTML" }).click();
+    await page.getByRole("button", { name: /^parse$/i }).click();
+    await expect(page.getByText(/paste some html/i)).toBeVisible();
+  });
+});

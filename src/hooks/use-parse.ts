@@ -3,6 +3,7 @@
 import { useCallback, useMemo, useState, useTransition } from "react";
 import {
   type ParseActionResult,
+  parseHtmlAction,
   parseMetadataAction,
 } from "@/app/parse/actions";
 import {
@@ -28,6 +29,7 @@ export interface ParseController {
   edits: MetadataEdits;
   isEdited: boolean;
   parse: (url: string) => void;
+  parseHtml: (html: string) => void;
   setSimple: (field: SimpleField, value: string) => void;
   setTag: (key: string, value: string) => void;
   resetEdits: () => void;
@@ -39,10 +41,10 @@ export function useParse(): ParseController {
   const [error, setError] = useState<string | null>(null);
   const [edits, setEdits] = useState<MetadataEdits>({});
 
-  const parse = useCallback((url: string) => {
+  const run = useCallback((action: () => Promise<ParseActionResult>) => {
     setError(null);
     startTransition(async () => {
-      const res: ParseActionResult = await parseMetadataAction(url);
+      const res = await action();
       if (res.ok) {
         setOriginal(res.data);
         setEdits({});
@@ -52,6 +54,16 @@ export function useParse(): ParseController {
       }
     });
   }, []);
+
+  const parse = useCallback(
+    (url: string) => run(() => parseMetadataAction(url)),
+    [run],
+  );
+
+  const parseHtml = useCallback(
+    (html: string) => run(() => parseHtmlAction(html)),
+    [run],
+  );
 
   const setSimple = useCallback((field: SimpleField, value: string) => {
     setEdits((prev) => setSimpleField(prev, field, value));
@@ -89,6 +101,7 @@ export function useParse(): ParseController {
     edits,
     isEdited,
     parse,
+    parseHtml,
     setSimple,
     setTag: setTagEdit,
     resetEdits,

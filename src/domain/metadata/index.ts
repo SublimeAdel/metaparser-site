@@ -25,4 +25,5 @@ export type {
   TwitterCardType,
   TwitterPreview,
 } from "./types";
-export { REQUIRED_TAGS, validateUrl } from "./validation";
+export type { HtmlValidation, UrlValidation } from "./validation";
+export { REQUIRED_TAGS, validateHtml, validateUrl } from "./validation";

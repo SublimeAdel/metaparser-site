@@ -1,35 +1,26 @@
 "use client";
 
-import { AlertCircle, ArrowRight, Loader2 } from "lucide-react";
-import {
-  type SyntheticEvent,
-  useCallback,
-  useEffect,
-  useRef,
-  useState,
-} from "react";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { notify } from "@/components/ui/notify";
 import { Skeleton } from "@/components/ui/skeleton";
 import { validateUrl } from "@/domain/metadata";
 import { useParse } from "@/hooks/use-parse";
 import { usePasteUrl } from "@/hooks/use-paste-url";
-import { cn } from "@/lib/cn";
 import { EditPanel } from "./edit-panel";
+import { ParseInput } from "./parse-input";
 import { PreviewTabs } from "./preview-tabs";
 
 export function ParseWorkspace({ initialUrl }: { initialUrl?: string }) {
   const parser = useParse();
-  const { parse } = parser;
+  const { parse, parseHtml } = parser;
   const inputRef = useRef<HTMLInputElement>(null);
   const buttonRef = useRef<HTMLButtonElement>(null);
   const autoParsed = useRef(false);
   const [inputError, setInputError] = useState<string | null>(null);
 
-  // typed submit + ?url= deep-link both validate then parse. "type" shows an
+  // url submit / ?url= deep-link both validate then parse. "type" shows an
   // inline field error; "link" has no field context so it toasts.
-  const submit = useCallback(
+  const submitUrl = useCallback(
     (raw: string, source: "type" | "link" = "type") => {
       const valid = validateUrl(raw);
       if (!valid.ok) {
@@ -42,6 +33,20 @@ export function ParseWorkspace({ initialUrl }: { initialUrl?: string }) {
       parse(valid.url);
     },
     [parse],
+  );
+
+  // html is validated inside the action; a bad paste surfaces as an inline error.
+  const submitHtml = useCallback(
+    (html: string) => {
+      setInputError(null);
+      parseHtml(html);
+    },
+    [parseHtml],
+  );
+
+  const onUrl = useCallback(
+    () => submitUrl(inputRef.current?.value ?? "", "type"),
+    [submitUrl],
   );
 
   // paste stages the url (validated + normalized) and focuses parse so the
@@ -61,68 +66,25 @@ export function ParseWorkspace({ initialUrl }: { initialUrl?: string }) {
   useEffect(() => {
     if (!initialUrl || autoParsed.current) return;
     autoParsed.current = true;
-    submit(initialUrl, "link");
-  }, [initialUrl, submit]);
+    submitUrl(initialUrl, "link");
+  }, [initialUrl, submitUrl]);
 
   usePasteUrl(onPaste);
-
-  function onSubmit(event: SyntheticEvent<HTMLFormElement>) {
-    event.preventDefault();
-    submit(inputRef.current?.value ?? "", "type");
-  }
 
   const { status, error, result, original } = parser;
   const showError = inputError ?? (status === "error" ? error : null);
 
   return (
     <div className="grid gap-10">
-      <form onSubmit={onSubmit} noValidate aria-label="Parse a URL">
-        <div
-          className={cn(
-            "flex flex-col gap-2 rounded-[1.4rem] border border-hairline bg-paper p-2 shadow-[0_20px_50px_-30px] shadow-ink/25 transition-colors focus-within:border-brand/60 sm:flex-row sm:items-center",
-            showError && "border-destructive/60",
-          )}
-        >
-          <Input
-            ref={inputRef}
-            type="url"
-            inputMode="url"
-            name="url"
-            placeholder="paste any url, e.g. stripe.com"
-            aria-invalid={!!showError}
-            onChange={() => inputError && setInputError(null)}
-            className="h-12 flex-1 border-0 bg-transparent px-4 text-base shadow-none focus-visible:ring-0 dark:bg-transparent"
-          />
-          <Button
-            ref={buttonRef}
-            type="submit"
-            size="lg"
-            disabled={status === "loading"}
-            className="h-12 gap-2 px-6 text-base"
-          >
-            {status === "loading" ? (
-              <>
-                <Loader2 className="size-4 animate-spin" />
-                Parsing…
-              </>
-            ) : (
-              <>
-                Parse
-                <ArrowRight className="size-4" />
-              </>
-            )}
-          </Button>
-        </div>
-        {showError && (
-          <p
-            role="alert"
-            className="mt-2 flex items-center gap-1.5 px-2 text-sm text-destructive"
-          >
-            <AlertCircle className="size-4" />
-            {showError}
-          </p>
-        )}
-      </form>
+      <ParseInput
+        loading={status === "loading"}
+        error={showError}
+        urlRef={inputRef}
+        buttonRef={buttonRef}
+        onUrl={onUrl}
+        onHtml={submitHtml}
+        onClearError={() => inputError && setInputError(null)}
+      />
 
       {status === "loading" && <LoadingState />}
 
@@ -152,7 +114,7 @@ function LoadingState() {
     <div className="grid gap-8 lg:grid-cols-[1fr_360px]">
       <div className="grid gap-4">
         <Skeleton className="h-9 w-72" />
-        <Skeleton className="h-48 w-full max-w-[500px] rounded-2xl" />
+        <Skeleton className="h-48 w-full max-w-125 rounded-2xl" />
       </div>
       <Skeleton className="h-80 w-full rounded-2xl" />
     </div>

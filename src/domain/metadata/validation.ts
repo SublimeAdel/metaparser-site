@@ -72,3 +72,17 @@ export function validateUrl(input: string): UrlValidation {
     message: result.error.issues[0]?.message ?? "invalid url",
   };
 }
+
+export type HtmlValidation =
+  | { ok: true; html: string }
+  | { ok: false; message: string };
+
+/** accept anything that plausibly contains markup with metadata. */
+export function validateHtml(input: string): HtmlValidation {
+  const html = input.trim();
+  if (!html) return { ok: false, message: "paste some html to parse" };
+  if (!/<[a-z!]/i.test(html)) {
+    return { ok: false, message: "that doesn't look like html" };
+  }
+  return { ok: true, html };
+}
