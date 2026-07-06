@@ -3,10 +3,9 @@ export const site = {
   title: "MetaParser — see how your links look everywhere",
   description:
     "Paste a URL and preview its metadata exactly as it appears on Google, Facebook, LinkedIn, Slack, and X. Free, open source, and fast.",
-  url: (process.env.NEXT_PUBLIC_SITE_URL ?? "https://metaparser.xyz").replace(
-    /\/$/,
-    "",
-  ),
+  url: (
+    process.env.NEXT_PUBLIC_SITE_URL ?? "https://metaparser.online"
+  ).replace(/\/$/, ""),
   repo: "https://github.com/SublimeAdel/metaparser",
   npm: "https://www.npmjs.com/package/@sublimeadel/metaparser",
 } as const;

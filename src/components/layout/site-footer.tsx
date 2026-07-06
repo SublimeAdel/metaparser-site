@@ -5,6 +5,8 @@ import { Container } from "./container";
 
 const LINKS = [
   { label: "Parse", href: "/parse" },
+  { label: "About", href: "/about" },
+  { label: "FAQ", href: "/faq" },
   { label: "How it works", href: "/#how-it-works" },
   { label: "GitHub", href: site.repo, external: true },
   { label: "npm", href: site.npm, external: true },
