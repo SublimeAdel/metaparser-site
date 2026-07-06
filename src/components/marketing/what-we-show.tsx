@@ -78,7 +78,7 @@ export function WhatWeShow() {
             scale: 0.96,
           });
 
-          // smooth lag-follow 
+          // smooth lag-follow
           const xTo = gsap.quickTo(el, "x", { duration: 0.45, ease: "power2" });
           const yTo = gsap.quickTo(el, "y", { duration: 0.45, ease: "power2" });
 

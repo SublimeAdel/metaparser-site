@@ -20,7 +20,7 @@ const STEPS = [
 
 export function HowItWorks() {
   return (
-    <section className="py-20 sm:py-28">
+    <section id="how-it-works" className="scroll-mt-24 py-20 sm:py-28">
       <Container>
         <h2 className="max-w-xl font-display text-3xl tracking-tight text-balance sm:text-4xl">
           Three steps, no sign-up.

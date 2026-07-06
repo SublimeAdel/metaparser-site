@@ -1,6 +1,5 @@
 import { cn } from "@/lib/cn";
 
-
 type ShowTone = "google" | "og" | "twitter" | "report";
 
 const bar = "rounded-full";
